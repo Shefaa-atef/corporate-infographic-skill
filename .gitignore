@@ -1,0 +1,23 @@
+# Python & tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS & archives
+.DS_Store
+Thumbs.db
+*.zip
+
+# Generated presentation & preview outputs (keep docs/previews/ tracked!)
+*.pptx
+/demo_out/
+/out/
+/preview/
+qa_report.json
+# pictures belong to a deck, never to the repo
+work/
+/demo_out/
+_crop_cache/
+__pycache__/

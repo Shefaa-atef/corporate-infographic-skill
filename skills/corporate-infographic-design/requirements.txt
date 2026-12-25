@@ -1,0 +1,7 @@
+python-pptx
+pillow
+lxml
+numpy
+fonttools
+pymupdf
+# optional, for cutting objects out of photos: rembg[cpu]

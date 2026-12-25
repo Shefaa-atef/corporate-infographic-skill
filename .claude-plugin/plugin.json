@@ -1,0 +1,9 @@
+{
+  "name": "corporate-infographic-design",
+  "description": "Designs editable PowerPoint infographic decks from a brief, in English and Arabic, with a different look for every project.",
+  "version": "10.0.0",
+  "author": { "name": "SHEFA", "url": "https://github.com/Shefaa-atef" },
+  "repository": "https://github.com/Shefaa-atef/corporate-infographic-skill",
+  "license": "MIT",
+  "keywords": ["powerpoint", "pptx", "slides", "infographic", "presentation", "arabic", "rtl"]
+}

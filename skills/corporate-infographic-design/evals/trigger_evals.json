@@ -1,0 +1,28 @@
+{
+  "description": "Positive and negative trigger evaluation cases for the corporate-infographic-design PPTX skill.",
+  "positive_triggers": [
+    "Turn this 3-page strategy memo into an executive PowerPoint deck (.pptx).",
+    "Redesign my corporate slides so they look agency-made instead of generic AI boxes.",
+    "Build a 10-slide Arabic RTL PowerPoint presentation about longer opening hours for our city library.",
+    "Make a bilingual Arabic/English board pitch deck in PowerPoint with editable charts and tables.",
+    "Beautify this quarterly operations .pptx file and convert its messy tables into designed infographics.",
+    "Create an investor pitch deck (.pptx) for a renewable energy grid company using real architectural photography.",
+    "Take these dense engineering policy notes and turn them into clean read-ahead PowerPoint slides without cutting facts.",
+    "Design a 6-slide consulting executive summary deck with zero repeated infographic layouts.",
+    "Update and extend our existing corporate_template.pptx with 4 new infographic slides matching the brand theme.",
+    "Build a dark-and-light alternating corporate sales deck in PowerPoint with transparent product cutouts.",
+    "Make our quarterly scorecard slides editable in PowerPoint and keep the same scale and layout so the results are comparable.",
+    "Design a projected executive briefing in PowerPoint with accessible charts, then make a dense read-ahead version for the appendix."
+  ],
+  "negative_triggers": [
+    "Write a Python script to parse CSV sales logs into a PostgreSQL database.",
+    "Extract every speaker note from this PowerPoint and return plain text.",
+    "Design an interactive single-page React marketing landing page with Tailwind CSS.",
+    "Create a 30-second animated explainer video in Remotion.",
+    "Format this legal contract as a Microsoft Word (.docx) document with tracked changes.",
+    "Build a live interactive D3.js dashboard web app hosted on Vercel.",
+    "Design a printable vertical A2 festival poster PDF in pure generative p5.js art.",
+    "Write SQL queries to calculate monthly customer churn from Stripe tables.",
+    "Summarize this 40-page PDF report into a 5-bullet email reply."
+  ]
+}

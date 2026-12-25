@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Corporate Infographic Visual Quality Scorecard",
+  "type": "object",
+  "required": [
+    "deck",
+    "critic_mode",
+    "slides",
+    "unresolved_major_issues"
+  ],
+  "properties": {
+    "deck": {
+      "type": "string"
+    },
+    "critic_mode": {
+      "type": "string",
+      "enum": [
+        "independent_critic",
+        "blind_self_rubric"
+      ]
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "slide",
+              "scores",
+              "verdict"
+            ],
+            "properties": {
+              "slide": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "scores": {
+                "type": "object",
+                "required": [
+                  "infographic_intelligence",
+                  "art_direction_originality",
+                  "visual_craftsmanship",
+                  "composition_hierarchy",
+                  "typography",
+                  "content_clarity",
+                  "technical_execution"
+                ],
+                "properties": {
+                  "infographic_intelligence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 25
+                  },
+                  "art_direction_originality": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "visual_craftsmanship": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "composition_hierarchy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "typography": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10
+                  },
+                  "content_clarity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10
+                  },
+                  "technical_execution": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                }
+              },
+              "verdict": {
+                "type": "string",
+                "minLength": 5
+              }
+            }
+          },
+          {
+            "type": "array",
+            "description": "[slide, seven scores in rubric order, verdict]",
+            "minItems": 9,
+            "maxItems": 9
+          }
+        ]
+      }
+    },
+    "unresolved_major_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

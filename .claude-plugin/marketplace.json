@@ -1,0 +1,12 @@
+{
+  "name": "corporate-infographic-skill",
+  "description": "Editable, designed PowerPoint infographic decks",
+  "owner": { "name": "SHEFA", "url": "https://github.com/Shefaa-atef" },
+  "plugins": [
+    {
+      "name": "corporate-infographic-design",
+      "source": "./",
+      "description": "Designs editable PowerPoint infographic decks from a brief, in English and Arabic, with a different look for every project."
+    }
+  ]
+}

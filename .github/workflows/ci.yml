@@ -1,0 +1,50 @@
+name: Skill QA & Regression CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r skills/corporate-infographic-design/requirements.txt pytest
+
+      - name: Run unit, helper, table, image-craft & showcase tests
+        run: python -m pytest skills/corporate-infographic-design/evals -q --durations=10
+
+      - name: Validate trigger_evals.json and skill markdown links
+        run: |
+          python - <<'EOF'
+          import json, re
+          from pathlib import Path
+
+          root = Path("skills/corporate-infographic-design")
+          json.loads((root / "evals" / "trigger_evals.json").read_text(encoding="utf-8"))
+
+          md_files = [root / "SKILL.md"] + list((root / "references").glob("*.md"))
+          missing = []
+          for f in md_files:
+              text = f.read_text(encoding="utf-8")
+              for m in re.finditer(r"`(references/[a-z0-9_-]+\.md)`", text):
+                  if not (root / m.group(1)).is_file():
+                      missing.append((f.name, m.group(1)))
+          assert not missing, f"Broken reference links: {missing}"
+          print(f"Verified {len(md_files)} skill markdown files and trigger_evals.json.")
+          EOF
